@@ -1,11 +1,11 @@
 ## Global Variabel
 
-@BaseUrl = https://ifs23005.ayam.blog:8080/
+@BaseUrl = https://pam-2026-p4-ifs23030-bee.ifs23030.space:8080/
 
 ## Profile
 ## ===========================================
 
-### Mengambil semua data tumbuhan
+### Mengambil profile
 # @name GetProfile
 GET {{BaseUrl}}/profile
 Content-Type: application/json
@@ -16,48 +16,61 @@ GET {{BaseUrl}}/profile/photo
 Content-Type: application/json
 
 
-## Plants
+## Swords
 ## ===========================================
 
-### Mengambil semua data malware
-# @name GetAllMalwares
-GET {{BaseUrl}}/malware?search=
+### Mengambil semua data pedang
+# @name GetAllSwords
+GET {{BaseUrl}}/swords?search=
 Content-Type: application/json
 
 > {%
-    client.global.set("malwareId", response.body.data.malwares[0].id);
-    console.log(client.global.get("malwareId"))
+    client.global.set("swordId", response.body.data.swords[0].id);
+    console.log(client.global.get("swordId"))
 %}
 
-### Menambahkan data malware baru
-# @name PostMalware
-POST {{BaseUrl}}/malware
+
+### Menambahkan data pedang baru
+# @name PostSword
+POST {{BaseUrl}}/swords
 Content-Type: multipart/form-data; boundary=WebAppBoundary
 
 --WebAppBoundary
 Content-Disposition: form-data; name="nama"
 
-WannaCry
+Katana
+--WebAppBoundary
+Content-Disposition: form-data; name="asal"
+
+Jepang
 --WebAppBoundary
 Content-Disposition: form-data; name="jenis"
 
-Ransomware
+Pedang melengkung satu sisi
 --WebAppBoundary
-Content-Disposition: form-data; name="tahunMuncul"
+Content-Disposition: form-data; name="panjang"
 
-2017
+100 cm
+--WebAppBoundary
+Content-Disposition: form-data; name="berat"
+
+1.2 kg
+--WebAppBoundary
+Content-Disposition: form-data; name="bahan"
+
+Baja karbon
+--WebAppBoundary
+Content-Disposition: form-data; name="era"
+
+Periode Edo
 --WebAppBoundary
 Content-Disposition: form-data; name="deskripsi"
 
-WannaCry adalah ransomware yang menyerang sistem Windows dan mengenkripsi file korban.
+Katana adalah pedang tradisional Jepang yang digunakan oleh samurai.
 --WebAppBoundary
-Content-Disposition: form-data; name="dampak"
+Content-Disposition: form-data; name="keunikan"
 
-Mengunci file dan meminta tebusan dalam bentuk Bitcoin.
---WebAppBoundary
-Content-Disposition: form-data; name="faktaUnik"
-
-Menyebar dengan memanfaatkan celah keamanan EternalBlue.
+Memiliki lengkungan khas dan teknik tempa khusus.
 --WebAppBoundary
 Content-Disposition: form-data; name="file"; filename="example.png"
 Content-Type: image/png
@@ -66,80 +79,108 @@ Content-Type: image/png
 --WebAppBoundary--
 
 > {%
-    client.global.set("malwareId", response.body.data.malwareId);
-    console.log(client.global.get("malwareId"))
+    client.global.set("swordId", response.body.data.swordId);
+    console.log(client.global.get("swordId"))
 %}
 
-### Mengambil data malware berdasarkan id
-# @name GetMalwareById
-GET {{BaseUrl}}/malware/{{malwareId}}
+
+### Mengambil data pedang berdasarkan id
+# @name GetSwordById
+GET {{BaseUrl}}/swords/{{swordId}}
 Content-Type: application/json
 
-### Melihat gambar malware
-# @name GetMalwareImageById
-GET {{BaseUrl}}/malware/{{malwareId}}/image
+
+### Melihat gambar pedang
+# @name GetSwordImageById
+GET {{BaseUrl}}/swords/{{swordId}}/image
 Content-Type: application/json
 
-### Mengubah hanya data malware berdasarkan id
-# @name PutMalwareOnlyData
-PUT {{BaseUrl}}/malware/{{malwareId}}
+
+### Mengubah hanya data pedang berdasarkan id
+# @name PutSwordOnlyData
+PUT {{BaseUrl}}/swords/{{swordId}}
 Content-Type: multipart/form-data; boundary=WebAppBoundary
 
 --WebAppBoundary
 Content-Disposition: form-data; name="nama"
 
-WannaCry Updated
+Katana Updated
+--WebAppBoundary
+Content-Disposition: form-data; name="asal"
+
+Jepang
 --WebAppBoundary
 Content-Disposition: form-data; name="jenis"
 
-Ransomware
+Pedang samurai
 --WebAppBoundary
-Content-Disposition: form-data; name="tahunMuncul"
+Content-Disposition: form-data; name="panjang"
 
-2017
+102 cm
+--WebAppBoundary
+Content-Disposition: form-data; name="berat"
+
+1.1 kg
+--WebAppBoundary
+Content-Disposition: form-data; name="bahan"
+
+Damascus steel
+--WebAppBoundary
+Content-Disposition: form-data; name="era"
+
+Periode Edo
 --WebAppBoundary
 Content-Disposition: form-data; name="deskripsi"
 
-WannaCry adalah ransomware berbahaya yang menyerang banyak negara.
+Katana legendaris Jepang.
 --WebAppBoundary
-Content-Disposition: form-data; name="dampak"
+Content-Disposition: form-data; name="keunikan"
 
-Mengunci file penting korban.
---WebAppBoundary
-Content-Disposition: form-data; name="faktaUnik"
-
-Menyerang lebih dari 150 negara.
+Ditempa ratusan lapisan baja.
 --WebAppBoundary--
 
-### Mengubah gambar dan data malware berdasarkan id
-# @name PutMalware
-PUT {{BaseUrl}}/malware/{{malwareId}}
+
+### Mengubah gambar dan data pedang berdasarkan id
+# @name PutSword
+PUT {{BaseUrl}}/swords/{{swordId}}
 Content-Type: multipart/form-data; boundary=WebAppBoundary
 
 --WebAppBoundary
 Content-Disposition: form-data; name="nama"
 
-WannaCry
+Katana
+--WebAppBoundary
+Content-Disposition: form-data; name="asal"
+
+Jepang
 --WebAppBoundary
 Content-Disposition: form-data; name="jenis"
 
-Ransomware
+Pedang melengkung
 --WebAppBoundary
-Content-Disposition: form-data; name="tahunMuncul"
+Content-Disposition: form-data; name="panjang"
 
-2017
+100 cm
+--WebAppBoundary
+Content-Disposition: form-data; name="berat"
+
+1.2 kg
+--WebAppBoundary
+Content-Disposition: form-data; name="bahan"
+
+Baja karbon
+--WebAppBoundary
+Content-Disposition: form-data; name="era"
+
+Periode Edo
 --WebAppBoundary
 Content-Disposition: form-data; name="deskripsi"
 
-WannaCry adalah ransomware global.
+Pedang tradisional Jepang.
 --WebAppBoundary
-Content-Disposition: form-data; name="dampak"
+Content-Disposition: form-data; name="keunikan"
 
-Menyebabkan kerugian miliaran dolar.
---WebAppBoundary
-Content-Disposition: form-data; name="faktaUnik"
-
-Memanfaatkan celah SMB Windows.
+Simbol kehormatan samurai.
 --WebAppBoundary
 Content-Disposition: form-data; name="file"; filename="example.png"
 Content-Type: image/png
@@ -147,125 +188,8 @@ Content-Type: image/png
 < ./example.png
 --WebAppBoundary--
 
-### Menghapus data malware berdasarkan id
-# @name DeleteMalware
-DELETE {{BaseUrl}}/malware/{{malwareId}}
-Content-Type: application/json
 
-## Plants
-## ===========================================
-
-### Mengambil semua data tumbuhan
-# @name GetAllPlants
-GET {{BaseUrl}}/plants?search=
-Content-Type: application/json
-
-> {%
-    client.global.set("plantId", response.body.data.plants[0].id);
-    console.log(client.global.get("plantId"))
-%}
-
-
-### Menambahkan data tumbuhan baru
-# @name PostPlant
-POST {{BaseUrl}}/plants
-Content-Type: multipart/form-data; boundary=WebAppBoundary
-
---WebAppBoundary
-Content-Disposition: form-data; name="nama"
-
-Daun Sirih
---WebAppBoundary
-Content-Disposition: form-data; name="deskripsi"
-
-Tanaman herbal yang sering digunakan sebagai obat tradisional.
---WebAppBoundary
-Content-Disposition: form-data; name="manfaat"
-
-Membantu mengatasi bau badan dan masalah pencernaan.
---WebAppBoundary
-Content-Disposition: form-data; name="efekSamping"
-
-Dapat menyebabkan iritasi jika digunakan berlebihan.
---WebAppBoundary
-Content-Disposition: form-data; name="file"; filename="example.png"
-Content-Type: image/png
-
-< ./example.png
---WebAppBoundary--
-
-> {%
-    client.global.set("plantId", response.body.data.plantId);
-    console.log(client.global.get("plantId"))
-%}
-
-
-### Mengambil data tumbuhan berdasarkan id
-# @name GetPlantById
-GET {{BaseUrl}}/plants/{{plantId}}
-Content-Type: application/json
-
-
-### Melihat gambar tumbuhan
-# @name GetPlantImageById
-GET {{BaseUrl}}/plants/{{plantId}}/image
-Content-Type: application/json
-
-
-### Mengubah hanya data tumbuhan berdasarkan id
-# @name PutPlantOnlyData
-PUT {{BaseUrl}}/plants/{{plantId}}
-Content-Type: multipart/form-data; boundary=WebAppBoundary
-
---WebAppBoundary
-Content-Disposition: form-data; name="nama"
-
-Daun Sirih Updated
---WebAppBoundary
-Content-Disposition: form-data; name="deskripsi"
-
-Tanaman herbal yang sangat populer di Indonesia.
---WebAppBoundary
-Content-Disposition: form-data; name="manfaat"
-
-Mengatasi masalah kesehatan ringan.
---WebAppBoundary
-Content-Disposition: form-data; name="efekSamping"
-
-Bisa menyebabkan alergi pada sebagian orang.
---WebAppBoundary--
-
-
-### Mengubah gambar dan data tumbuhan berdasarkan id
-# @name PutPlant
-PUT {{BaseUrl}}/plants/{{plantId}}
-Content-Type: multipart/form-data; boundary=WebAppBoundary
-
---WebAppBoundary
-Content-Disposition: form-data; name="nama"
-
-Daun Sirih
---WebAppBoundary
-Content-Disposition: form-data; name="deskripsi"
-
-Tanaman herbal alami.
---WebAppBoundary
-Content-Disposition: form-data; name="manfaat"
-
-Baik untuk kesehatan.
---WebAppBoundary
-Content-Disposition: form-data; name="efekSamping"
-
-Aman jika digunakan dengan benar.
---WebAppBoundary
-Content-Disposition: form-data; name="file"; filename="plant.png"
-Content-Type: image/png
-
-< ./plant.png
---WebAppBoundary--
-
-
-### Menghapus data tumbuhan berdasarkan id
-# @name DeletePlant
-DELETE {{BaseUrl}}/plants/{{plantId}}
+### Menghapus data pedang berdasarkan id
+# @name DeleteSword
+DELETE {{BaseUrl}}/swords/{{swordId}}
 Content-Type: application/json

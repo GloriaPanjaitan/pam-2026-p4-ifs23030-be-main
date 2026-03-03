@@ -13,8 +13,8 @@ class ProfileService {
             "success",
             "Berhasil mengambil profile pengembang",
             mapOf(
-                Pair("username", "christo.pasaribu"),
-                Pair("nama", "Christo Pasaribu"),
+                Pair("username", "gloria.panjaitan"),
+                Pair("nama", "Gloria Panjaitan"),
                 Pair("tentang", "Saya adalah seorang developer yang tertarik pada mobile development, backend API, dan berbagai teknologi pengembangan aplikasi. Senang belajar hal baru dan membangun aplikasi yang berguna."),
             )
         )

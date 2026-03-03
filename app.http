@@ -1,0 +1,271 @@
+## Global Variabel
+
+@BaseUrl = https://ifs23005.ayam.blog:8080/
+
+## Profile
+## ===========================================
+
+### Mengambil semua data tumbuhan
+# @name GetProfile
+GET {{BaseUrl}}/profile
+Content-Type: application/json
+
+### Mengambil photo profil
+# @name GetProfilePhoto
+GET {{BaseUrl}}/profile/photo
+Content-Type: application/json
+
+
+## Plants
+## ===========================================
+
+### Mengambil semua data malware
+# @name GetAllMalwares
+GET {{BaseUrl}}/malware?search=
+Content-Type: application/json
+
+> {%
+    client.global.set("malwareId", response.body.data.malwares[0].id);
+    console.log(client.global.get("malwareId"))
+%}
+
+### Menambahkan data malware baru
+# @name PostMalware
+POST {{BaseUrl}}/malware
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="nama"
+
+WannaCry
+--WebAppBoundary
+Content-Disposition: form-data; name="jenis"
+
+Ransomware
+--WebAppBoundary
+Content-Disposition: form-data; name="tahunMuncul"
+
+2017
+--WebAppBoundary
+Content-Disposition: form-data; name="deskripsi"
+
+WannaCry adalah ransomware yang menyerang sistem Windows dan mengenkripsi file korban.
+--WebAppBoundary
+Content-Disposition: form-data; name="dampak"
+
+Mengunci file dan meminta tebusan dalam bentuk Bitcoin.
+--WebAppBoundary
+Content-Disposition: form-data; name="faktaUnik"
+
+Menyebar dengan memanfaatkan celah keamanan EternalBlue.
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="example.png"
+Content-Type: image/png
+
+< ./example.png
+--WebAppBoundary--
+
+> {%
+    client.global.set("malwareId", response.body.data.malwareId);
+    console.log(client.global.get("malwareId"))
+%}
+
+### Mengambil data malware berdasarkan id
+# @name GetMalwareById
+GET {{BaseUrl}}/malware/{{malwareId}}
+Content-Type: application/json
+
+### Melihat gambar malware
+# @name GetMalwareImageById
+GET {{BaseUrl}}/malware/{{malwareId}}/image
+Content-Type: application/json
+
+### Mengubah hanya data malware berdasarkan id
+# @name PutMalwareOnlyData
+PUT {{BaseUrl}}/malware/{{malwareId}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="nama"
+
+WannaCry Updated
+--WebAppBoundary
+Content-Disposition: form-data; name="jenis"
+
+Ransomware
+--WebAppBoundary
+Content-Disposition: form-data; name="tahunMuncul"
+
+2017
+--WebAppBoundary
+Content-Disposition: form-data; name="deskripsi"
+
+WannaCry adalah ransomware berbahaya yang menyerang banyak negara.
+--WebAppBoundary
+Content-Disposition: form-data; name="dampak"
+
+Mengunci file penting korban.
+--WebAppBoundary
+Content-Disposition: form-data; name="faktaUnik"
+
+Menyerang lebih dari 150 negara.
+--WebAppBoundary--
+
+### Mengubah gambar dan data malware berdasarkan id
+# @name PutMalware
+PUT {{BaseUrl}}/malware/{{malwareId}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="nama"
+
+WannaCry
+--WebAppBoundary
+Content-Disposition: form-data; name="jenis"
+
+Ransomware
+--WebAppBoundary
+Content-Disposition: form-data; name="tahunMuncul"
+
+2017
+--WebAppBoundary
+Content-Disposition: form-data; name="deskripsi"
+
+WannaCry adalah ransomware global.
+--WebAppBoundary
+Content-Disposition: form-data; name="dampak"
+
+Menyebabkan kerugian miliaran dolar.
+--WebAppBoundary
+Content-Disposition: form-data; name="faktaUnik"
+
+Memanfaatkan celah SMB Windows.
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="example.png"
+Content-Type: image/png
+
+< ./example.png
+--WebAppBoundary--
+
+### Menghapus data malware berdasarkan id
+# @name DeleteMalware
+DELETE {{BaseUrl}}/malware/{{malwareId}}
+Content-Type: application/json
+
+## Plants
+## ===========================================
+
+### Mengambil semua data tumbuhan
+# @name GetAllPlants
+GET {{BaseUrl}}/plants?search=
+Content-Type: application/json
+
+> {%
+    client.global.set("plantId", response.body.data.plants[0].id);
+    console.log(client.global.get("plantId"))
+%}
+
+
+### Menambahkan data tumbuhan baru
+# @name PostPlant
+POST {{BaseUrl}}/plants
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="nama"
+
+Daun Sirih
+--WebAppBoundary
+Content-Disposition: form-data; name="deskripsi"
+
+Tanaman herbal yang sering digunakan sebagai obat tradisional.
+--WebAppBoundary
+Content-Disposition: form-data; name="manfaat"
+
+Membantu mengatasi bau badan dan masalah pencernaan.
+--WebAppBoundary
+Content-Disposition: form-data; name="efekSamping"
+
+Dapat menyebabkan iritasi jika digunakan berlebihan.
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="example.png"
+Content-Type: image/png
+
+< ./example.png
+--WebAppBoundary--
+
+> {%
+    client.global.set("plantId", response.body.data.plantId);
+    console.log(client.global.get("plantId"))
+%}
+
+
+### Mengambil data tumbuhan berdasarkan id
+# @name GetPlantById
+GET {{BaseUrl}}/plants/{{plantId}}
+Content-Type: application/json
+
+
+### Melihat gambar tumbuhan
+# @name GetPlantImageById
+GET {{BaseUrl}}/plants/{{plantId}}/image
+Content-Type: application/json
+
+
+### Mengubah hanya data tumbuhan berdasarkan id
+# @name PutPlantOnlyData
+PUT {{BaseUrl}}/plants/{{plantId}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="nama"
+
+Daun Sirih Updated
+--WebAppBoundary
+Content-Disposition: form-data; name="deskripsi"
+
+Tanaman herbal yang sangat populer di Indonesia.
+--WebAppBoundary
+Content-Disposition: form-data; name="manfaat"
+
+Mengatasi masalah kesehatan ringan.
+--WebAppBoundary
+Content-Disposition: form-data; name="efekSamping"
+
+Bisa menyebabkan alergi pada sebagian orang.
+--WebAppBoundary--
+
+
+### Mengubah gambar dan data tumbuhan berdasarkan id
+# @name PutPlant
+PUT {{BaseUrl}}/plants/{{plantId}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="nama"
+
+Daun Sirih
+--WebAppBoundary
+Content-Disposition: form-data; name="deskripsi"
+
+Tanaman herbal alami.
+--WebAppBoundary
+Content-Disposition: form-data; name="manfaat"
+
+Baik untuk kesehatan.
+--WebAppBoundary
+Content-Disposition: form-data; name="efekSamping"
+
+Aman jika digunakan dengan benar.
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="plant.png"
+Content-Type: image/png
+
+< ./plant.png
+--WebAppBoundary--
+
+
+### Menghapus data tumbuhan berdasarkan id
+# @name DeletePlant
+DELETE {{BaseUrl}}/plants/{{plantId}}
+Content-Type: application/json
